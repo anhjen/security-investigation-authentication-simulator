@@ -6,19 +6,17 @@ export function Briefing({ onOpenLab }: { onOpenLab: () => void }) {
       <p className="eyebrow">Build and evaluate a security artifact</p>
       <h1>What login defense best slows online password guessing without locking real people out?</h1>
       <p className="lede">
-        This lab puts you in the attacker’s seat. You already know the username.
-        You do not know the password. You work down a fixed list of guesses
-        against one account, then compare how each defense changes the clock.
+        In this lab, you are the attacker. You already know the username.
+        You do not know the password. You will work down a fixed list of guesses
+        against one account, and then compare how each defense changes the time it takes to break in.
       </p>
 
       <div className="brief-grid">
         <article className="panel">
           <h2>Threat model</h2>
           <p>
-            The attacker submits many passwords through the login form. They have
-            the username, and nothing else: no mailbox, no notes, and no copy of
-            the stored credential. The system has to refuse them and still let
-            the real person in after a few honest mistakes.
+            This models an online attack, with the attacker submitting many passwords through the login form. The only thing that the attacker has is the username, nothing else The system has to refuse the attacker and still let
+            real users in after true user error.
           </p>
         </article>
         <article className="panel">
@@ -26,21 +24,21 @@ export function Briefing({ onOpenLab }: { onOpenLab: () => void }) {
           <ul className="measure-list">
             <li>
               <strong>Guesses per minute</strong>
-              How many attempts the defense actually allows while the clock is running.
+              The number of attempts the defense allows while the clock is running.
             </li>
             <li>
               <strong>Time to the planted password</strong>
-              How long a list-based guessing run takes to hit a known test password.
+              The amount of time it takes (based on a list-based guessing run takes) to hit a known test password.
             </li>
             <li>
               <strong>Delay for a real person</strong>
-              Extra waiting if someone mistypes, then enters the right password.
+              The amount of time it takes for a real user to get in regardless of errors.
             </li>
           </ul>
         </article>
       </div>
 
-      <h2 className="section-title">Three defenses, same attack</h2>
+      <h2 className="section-title">Three defenses!</h2>
       <div className="defense-cards">
         {DEFENSES.map((defense) => (
           <article key={defense.id} className="panel defense-card">
@@ -53,11 +51,9 @@ export function Briefing({ onOpenLab }: { onOpenLab: () => void }) {
 
       <div className="panel callout">
         <p>
-          The attack lab plays the guessing run in the browser so the timing is
+          The attack lab plays the guess run in browser so the timing is
           visible. The comparison page puts all three defenses on the same
-          wordlist. Those numbers come from the in-browser model for now. The
-          Python backend is not connected yet; <code>src/api.ts</code> is the
-          seam where that service will take over the runs.
+          wordlist with the numbers coming from the attack lab model. Each attack you run will be visible in the History tab.
         </p>
         <button type="button" className="primary" onClick={onOpenLab}>
           Enter the attack lab
