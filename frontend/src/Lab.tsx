@@ -18,6 +18,7 @@ import {
   type SimState,
 } from "./types";
 import { buildAttackList } from "./wordlist";
+import { saveRun } from "./storage";
 
 interface Hold {
   until: number;
@@ -185,7 +186,21 @@ export function Lab({
     setPlaybackSim(0);
     playId.current += 1;
     setRun({ id: playId.current, final });
-  }
+  
+    const metrics = metricsFromAttempts(final.attempts, final.clock, settings);
+
+    saveRun({
+      id: crypto.randomUUID(),
+      createdAt: new Date().toISOString(),
+      settings,
+      success: metrics.success,
+      elapsedSeconds: metrics.elapsed,
+      evaluatedGuesses: metrics.evaluatedGuesses,
+      lockouts: metrics.lockouts,
+      timeToPassword: metrics.timeToPassword,
+    })};
+
+  
 
   function stop() {
     if (!run) return;
